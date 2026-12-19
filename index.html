@@ -3,1121 +3,1569 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A Little Surprise For You 💖</title>
-  <meta name="description" content="A cute interactive birthday surprise just for you!" />
+  <title>Happy Birthday ZARAAA! 🎉🎂</title>
+  <meta name="description" content="A fun interactive birthday surprise for my best friend Arshiya aka ZARAAA!" />
 
-  <!-- ═══════════════════════════════════════════════════════════════
-       FONTS — Using 'Patrick Hand' for handwritten feel
-       and 'Quicksand' for body text
-  ═══════════════════════════════════════════════════════════════ -->
+  <!-- Fonts: Fredoka (rounded display), Quicksand (body), Caveat (handwriting) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Quicksand:wght@400;500;600;700&family=Sacramento&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
 
-  <!-- Tailwind CSS v3 Play CDN -->
+  <!-- Tailwind CSS v3 CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            pink: {
+            cream: '#fffaf4',
+            blush: {
               50: '#fff5f7',
-              100: '#ffe0e6',
+              100: '#ffe5ec',
               200: '#ffc2d1',
-              300: '#ffa3b5',
-              400: '#ff7eb3',
-              500: '#ff5c8a',
-              600: '#e8457a',
-              700: '#c93066',
+              300: '#ff9ebb',
+              400: '#ff7597',
+              500: '#e85d82',
             },
-            cream: '#fff8f0',
-            rose: {
-              light: '#ffd6e0',
-              DEFAULT: '#ff8fab',
-              dark: '#e06688',
+            peach: {
+              100: '#fff0e6',
+              200: '#ffd6ba',
+              300: '#ffb5a7',
+              400: '#f4978e',
             },
-            blush: '#fce4ec',
+            sage: {
+              100: '#eef4ee',
+              200: '#dce8dc',
+              300: '#b7d1b9',
+              500: '#6b9071',
+            },
+            ink: {
+              charcoal: '#2f2629',
+              muted: '#6b5a60',
+              rose: '#9f2b52',
+            },
           },
           fontFamily: {
-            hand: ['"Patrick Hand"', 'cursive'],
+            display: ['"Fredoka"', 'sans-serif'],
             body: ['"Quicksand"', 'sans-serif'],
-            script: ['"Sacramento"', 'cursive'],
+            hand: ['"Caveat"', 'cursive'],
           },
         },
       },
     };
   </script>
 
-  <style>
-    /* ═══════════════════════════════════════════════════════════════
-       CUSTOM STYLES — Grid background, animations, envelope, etc.
-    ═══════════════════════════════════════════════════════════════ */
+  <!-- canvas-confetti for celebratory bursts -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       font-family: 'Quicksand', sans-serif;
-      overflow-x: hidden;
+      color: #2f2629;
+      background-color: #fffaf4;
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    /* ── Notebook Grid Background ── */
-    .grid-bg {
-      background-color: #fff8f0;
+    /* ── Aesthetic Grid-Paper Background ── */
+    .grid-paper-bg {
+      background-color: #fffaf4;
       background-image:
-        linear-gradient(rgba(255, 143, 171, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 143, 171, 0.08) 1px, transparent 1px);
-      background-size: 24px 24px;
+        radial-gradient(circle at 15% 20%, rgba(255, 181, 167, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(255, 158, 187, 0.20) 0%, transparent 42%),
+        radial-gradient(circle at 75% 15%, rgba(183, 209, 185, 0.18) 0%, transparent 35%),
+        linear-gradient(rgba(232, 93, 130, 0.065) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232, 93, 130, 0.065) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px, 26px 26px;
     }
 
-    /* ── Step Container ── */
+    /* ── Subtle Floating Sparkles & Confetti Particles ── */
+    .floating-particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      bottom: -30px;
+      opacity: 0;
+      animation: floatSparkle linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatSparkle {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.55;
+      }
+      85% {
+        opacity: 0.45;
+      }
+      100% {
+        transform: translateY(-108vh) translateX(18px) rotate(300deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* ── Top Progress Bar ── */
+    .progress-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 194, 209, 0.35);
+      backdrop-filter: blur(4px);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 11.11%;
+      background: linear-gradient(90deg, #ffb5a7, #ff7597, #9cc5a1);
+      border-radius: 0 999px 999px 0;
+      transition: width 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* ── Step Containers (fade + slide + scrollable on small screens) ── */
     .step {
       position: fixed;
       inset: 0;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
+      overflow-y: auto;
+      padding: 3.5rem 1rem 2rem;
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.6s ease, transform 0.6s ease;
-      transform: scale(0.95);
+      transform: translateY(22px) scale(0.97);
+      transition:
+        opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.48s ease;
       z-index: 1;
     }
+
     .step.active {
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
-      transform: scale(1);
+      transform: translateY(0) scale(1);
       z-index: 10;
     }
 
-    /* ── Floating Hearts Background Animation ── */
-    .floating-hearts {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-    .heart {
-      position: absolute;
-      bottom: -30px;
-      font-size: 1.2rem;
-      animation: floatUp linear infinite;
-      opacity: 0.4;
-    }
-    @keyframes floatUp {
-      0% { transform: translateY(0) rotate(0deg); opacity: 0.4; }
-      50% { opacity: 0.7; }
-      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    /* ── Glassmorphic Cards ── */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 194, 209, 0.65);
+      border-radius: 28px;
+      box-shadow:
+        0 18px 45px rgba(159, 43, 82, 0.10),
+        0 4px 14px rgba(255, 181, 167, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      padding: 2.25rem 2rem;
+      width: 100%;
+      max-width: 480px;
+      margin: auto;
+      text-align: center;
+      position: relative;
     }
 
-    /* ── Cute Button Styles ── */
-    .btn-cute {
-      background: linear-gradient(135deg, #ff8fab 0%, #ff5c8a 100%);
-      color: white;
+    /* ── Cute Pill Buttons with Hover Bounce ── */
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background: linear-gradient(135deg, #ff8fab 0%, #e85d82 100%);
+      color: #ffffff;
       border: none;
-      padding: 14px 40px;
-      border-radius: 50px;
-      font-family: 'Patrick Hand', cursive;
-      font-size: 1.25rem;
+      padding: 0.85rem 2rem;
+      border-radius: 9999px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 500;
+      font-size: 1.08rem;
+      letter-spacing: 0.02em;
       cursor: pointer;
-      box-shadow: 0 4px 15px rgba(255, 92, 138, 0.35);
-      transition: all 0.3s ease;
-      letter-spacing: 0.5px;
-      position: relative;
+      box-shadow: 0 8px 20px rgba(232, 93, 130, 0.30);
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+    }
+
+    .btn-pill:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 12px 26px rgba(232, 93, 130, 0.42);
+    }
+
+    .btn-pill:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .btn-pill-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.85);
+      color: #9f2b52;
+      border: 2px solid #ffc2d1;
+      padding: 0.8rem 1.8rem;
+      border-radius: 9999px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 500;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn-pill-secondary:hover {
+      transform: translateY(-3px) scale(1.03);
+      background: #fff5f7;
+      border-color: #ff8fab;
+    }
+
+    /* ── Circular / Rounded Graphic Frame ── */
+    .graphic-frame {
+      width: 196px;
+      height: 196px;
+      margin: 0 auto 1.35rem;
+      border-radius: 50%;
       overflow: hidden;
+      border: 4px solid #ffd6ba;
+      box-shadow:
+        0 10px 28px rgba(244, 151, 142, 0.25),
+        0 0 0 6px rgba(255, 229, 236, 0.65);
+      background: #fff5f7;
     }
-    .btn-cute:hover {
-      transform: translateY(-3px) scale(1.05);
-      box-shadow: 0 8px 25px rgba(255, 92, 138, 0.5);
+
+    .graphic-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
-    .btn-cute:active {
-      transform: translateY(0) scale(0.98);
+
+    /* ── Fake Playful Checkbox ── */
+    .check-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 250, 244, 0.92);
+      border: 2px solid #ffd6ba;
+      border-radius: 16px;
+      padding: 0.85rem 1rem;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+      user-select: none;
     }
-    .btn-cute::after {
+
+    .check-card:hover {
+      border-color: #ff8fab;
+      box-shadow: 0 4px 14px rgba(255, 143, 171, 0.16);
+    }
+
+    .check-box {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      border-radius: 7px;
+      border: 2.5px solid #ffb5a7;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      font-size: 0.9rem;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .check-card.checked {
+      border-color: #6b9071;
+      background: #eef4ee;
+    }
+
+    .check-card.checked .check-box {
+      background: #6b9071;
+      border-color: #6b9071;
+      transform: scale(1.08);
+    }
+
+    .check-card.checked .check-box::after {
+      content: '✓';
+    }
+
+    /* ── Envelope & Lined-Paper Letter (Step 6) ── */
+    .envelope-stage {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 2rem;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 270px;
+      height: 180px;
+      cursor: pointer;
+      perspective: 900px;
+      transition: transform 0.35s ease;
+    }
+
+    .envelope-wrapper:not(.open):hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #ffb5a7 0%, #ff8fab 100%);
+      border-radius: 14px;
+      box-shadow: 0 14px 32px rgba(159, 43, 82, 0.22);
+      z-index: 1;
+    }
+
+    /* Small letter peek inside the pocket */
+    .envelope-peek {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      height: 135px;
+      background: #fffdf9;
+      border-radius: 10px;
+      border: 1.5px solid #ffd6ba;
+      z-index: 2;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 0.75rem;
+    }
+
+    .envelope-wrapper.open .envelope-peek {
+      transform: translateY(-54px);
+    }
+
+    /* Front pocket triangles */
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: 14px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-front::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.2) 50%, transparent 60%);
-      transform: translateX(-100%);
-      transition: transform 0.6s;
-    }
-    .btn-cute:hover::after {
-      transform: translateX(100%);
+      background: linear-gradient(165deg, #ffc2d1 0%, #ff9ebb 100%);
+      clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
     }
 
-    .btn-outline {
-      background: transparent;
-      color: #ff5c8a;
-      border: 2.5px solid #ff8fab;
-      padding: 14px 40px;
-      border-radius: 50px;
-      font-family: 'Patrick Hand', cursive;
-      font-size: 1.25rem;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-    .btn-outline:hover {
-      background: #fff0f3;
-      transform: translateY(-3px);
-    }
-
-    /* ── Card Style ── */
-    .card {
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(10px);
-      border-radius: 24px;
-      border: 2px solid rgba(255, 143, 171, 0.2);
-      box-shadow:
-        0 10px 40px rgba(255, 143, 171, 0.15),
-        0 2px 10px rgba(0,0,0,0.05);
-      padding: 2.5rem;
-      max-width: 460px;
-      width: 90%;
-      text-align: center;
-      position: relative;
-    }
-
-    /* ── Sparkle decoration on cards ── */
-    .card::before {
-      content: '✨';
-      position: absolute;
-      top: -12px;
-      right: -8px;
-      font-size: 1.5rem;
-      animation: sparkle 2s ease-in-out infinite;
-    }
-    .card::after {
-      content: '💗';
-      position: absolute;
-      bottom: -10px;
-      left: -5px;
-      font-size: 1.2rem;
-      animation: sparkle 2.5s ease-in-out infinite 0.5s;
-    }
-    @keyframes sparkle {
-      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.7; }
-      50% { transform: scale(1.3) rotate(15deg); opacity: 1; }
-    }
-
-    /* ── Image container ── */
-    .img-container {
-      width: 220px;
-      height: 220px;
-      margin: 0 auto 1.5rem;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 4px solid #ffc2d1;
-      box-shadow: 0 6px 20px rgba(255, 143, 171, 0.25);
-      background: #fff5f7;
-    }
-    .img-container img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    /* ── Fake reCAPTCHA ── */
-    .recaptcha-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      background: #fafafa;
-      border: 2px solid #e0e0e0;
-      border-radius: 8px;
-      padding: 12px 20px;
-      cursor: pointer;
-      transition: border-color 0.3s;
-      user-select: none;
-    }
-    .recaptcha-box:hover { border-color: #ff8fab; }
-    .recaptcha-check {
-      width: 24px; height: 24px;
-      border: 2.5px solid #c0c0c0;
-      border-radius: 4px;
-      display: flex; align-items: center; justify-content: center;
-      transition: all 0.3s;
-      background: white;
-    }
-    .recaptcha-box.checked .recaptcha-check {
-      background: #ff8fab;
-      border-color: #ff5c8a;
-    }
-    .recaptcha-box.checked .recaptcha-check::after {
-      content: '✓';
-      color: white;
-      font-weight: bold;
-      font-size: 14px;
-    }
-
-    /* ── Password Input ── */
-    .password-input {
-      width: 100%;
-      padding: 14px 20px;
-      border: 2.5px solid #ffc2d1;
-      border-radius: 16px;
-      font-family: 'Quicksand', sans-serif;
-      font-size: 1rem;
-      outline: none;
-      transition: border-color 0.3s, box-shadow 0.3s;
-      background: #fff;
-      text-align: center;
-    }
-    .password-input:focus {
-      border-color: #ff8fab;
-      box-shadow: 0 0 0 4px rgba(255, 143, 171, 0.15);
-    }
-    .password-input::placeholder {
-      color: #ddb8c2;
-    }
-
-    /* ── Envelope Animation ── */
-    .envelope-container {
-      perspective: 800px;
-      cursor: pointer;
-      width: 280px;
-      height: 200px;
-      margin: 0 auto;
-      position: relative;
-    }
-    .envelope-body {
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(135deg, #ffc2d1 0%, #ff8fab 100%);
-      border-radius: 12px;
-      position: relative;
-      box-shadow: 0 8px 30px rgba(255, 143, 171, 0.3);
-      overflow: visible;
-    }
     .envelope-flap {
       position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 50%;
-      background: linear-gradient(180deg, #ffb3c6 0%, #ffc2d1 100%);
-      border-radius: 12px 12px 0 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 108px;
+      background: linear-gradient(180deg, #ff9ebb 0%, #ffc2d1 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
-      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-      z-index: 2;
-      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s linear 0.3s;
+      z-index: 4;
+      border-radius: 14px 14px 0 0;
+      filter: drop-shadow(0 3px 4px rgba(159, 43, 82, 0.12));
     }
-    .envelope-container.open .envelope-flap {
+
+    .envelope-wrapper.open .envelope-flap {
       transform: rotateX(180deg);
+      z-index: 1;
     }
-    .envelope-heart {
+
+    .wax-seal {
       position: absolute;
-      top: 50%;
+      top: 76px;
       left: 50%;
       transform: translate(-50%, -50%);
-      font-size: 2.5rem;
-      z-index: 1;
-      animation: heartbeat 1.5s ease-in-out infinite;
-    }
-    @keyframes heartbeat {
-      0%, 100% { transform: translate(-50%, -50%) scale(1); }
-      50% { transform: translate(-50%, -50%) scale(1.15); }
-    }
-    .envelope-ribbon {
-      position: absolute;
-      top: -15px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 2rem;
-      z-index: 3;
-    }
-
-    /* ── Letter that appears ── */
-    .letter-content {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.8s ease 0.4s, opacity 0.5s ease 0.6s, padding 0.5s ease 0.4s;
-      opacity: 0;
-      background: linear-gradient(180deg, #fffaf0, #fff5f7);
-      border-radius: 16px;
-      border: 2px dashed #ffc2d1;
-      margin-top: 1.5rem;
-      padding: 0 1.5rem;
-    }
-    .letter-content.visible {
-      max-height: 600px;
-      opacity: 1;
-      padding: 2rem 1.5rem;
-    }
-
-    /* ── Polaroid Photo Frames ── */
-    .polaroid-wrapper {
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding: 1rem;
-    }
-    .polaroid {
-      background: white;
-      padding: 10px 10px 40px 10px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-      transform: rotate(var(--rotate, 0deg));
-      transition: transform 0.4s ease;
-      position: relative;
-      max-width: 160px;
-    }
-    .polaroid:hover {
-      transform: rotate(0deg) scale(1.08);
-      z-index: 5;
-    }
-    .polaroid-pin {
-      position: absolute;
-      top: -14px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 20px;
-      height: 20px;
-      background: #ff5c8a;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      border: 3px solid #c93066;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-      z-index: 2;
-    }
-    .polaroid-string {
-      position: absolute;
-      top: -30px;
-      left: 50%;
-      width: 2px;
-      height: 18px;
-      background: #999;
-      transform: translateX(-50%);
-    }
-    .polaroid-img {
-      width: 130px;
-      height: 130px;
-      object-fit: cover;
-      background: linear-gradient(135deg, #fce4ec, #fff0f5);
+      background: radial-gradient(circle at 35% 30%, #ff7597, #9f2b52);
+      border: 2.5px solid #ffd6ba;
+      box-shadow: 0 5px 12px rgba(159, 43, 82, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 3rem;
-      border-radius: 4px;
-    }
-    .polaroid-label {
-      font-family: 'Patrick Hand', cursive;
-      text-align: center;
-      margin-top: 8px;
-      color: #c93066;
-      font-size: 0.85rem;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      color: #fffaf4;
+      font-size: 1.15rem;
+      z-index: 5;
+      transition: transform 0.4s ease, opacity 0.35s ease;
     }
 
-    /* ── Gift Box Animation ── */
-    .gift-box-container {
-      width: 180px;
-      height: 200px;
-      margin: 0 auto;
-      position: relative;
-      cursor: pointer;
-    }
-    .gift-box-bottom {
-      position: absolute;
-      bottom: 0;
-      left: 10px;
-      right: 10px;
-      height: 120px;
-      background: linear-gradient(135deg, #ff8fab, #ff5c8a);
-      border-radius: 8px;
-      box-shadow: 0 6px 20px rgba(255, 92, 138, 0.3);
-    }
-    .gift-box-ribbon-v {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 20px;
-      height: 100%;
-      background: #ffd700;
-    }
-    .gift-box-ribbon-h {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 100%;
-      height: 20px;
-      background: #ffd700;
-    }
-    .gift-box-lid {
-      position: absolute;
-      bottom: 110px;
-      left: 0;
-      right: 0;
-      height: 35px;
-      background: linear-gradient(135deg, #ffb3c6, #ff8fab);
-      border-radius: 8px;
-      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-      z-index: 2;
-      box-shadow: 0 -2px 10px rgba(255, 143, 171, 0.2);
-    }
-    .gift-box-lid .gift-box-ribbon-v {
-      height: 100%;
-      background: #ffd700;
-    }
-    .gift-box-bow {
-      position: absolute;
-      top: -20px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 2.2rem;
-      z-index: 3;
-    }
-    .gift-box-container.opened .gift-box-lid {
-      transform: translateY(-60px) rotate(-25deg);
-    }
-    .gift-surprise {
-      position: absolute;
-      bottom: 60px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      font-size: 3rem;
+    .envelope-wrapper.open .wax-seal {
+      transform: translate(-50%, -50%) scale(0.5);
       opacity: 0;
-      transition: all 0.6s ease 0.3s;
     }
-    .gift-box-container.opened .gift-surprise {
+
+    /* Lined-paper letter slide-out */
+    .letter-paper {
+      width: 100%;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      margin-top: 0;
+      padding: 0 1.4rem;
+      border-radius: 18px;
+      border: 1.5px solid #ffd6ba;
+      box-shadow: 0 12px 30px rgba(47, 38, 41, 0.08);
+      background-color: #fffdf8;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(255, 158, 187, 0.25) 31px,
+        rgba(255, 158, 187, 0.25) 32px
+      );
+      background-position: 0 18px;
+      transform: translateY(-16px);
+      transition:
+        max-height 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.6s ease 0.15s,
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
+        margin-top 0.5s ease,
+        padding 0.5s ease;
+    }
+
+    .letter-paper.open {
+      max-height: 1500px;
       opacity: 1;
-      transform: translateX(-50%) translateY(-30px);
+      transform: translateY(0);
+      margin-top: 1.5rem;
+      padding: 1.65rem 1.4rem;
     }
 
-    /* ── Gift box wiggle animation ── */
-    .gift-wiggle {
-      animation: wiggle 0.5s ease-in-out infinite;
-    }
-    @keyframes wiggle {
-      0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(-3deg); }
-      75% { transform: rotate(3deg); }
+    .letter-body {
+      font-family: 'Caveat', cursive;
+      font-size: 1.38rem;
+      line-height: 32px;
+      color: #2f2629;
+      text-align: left;
+      white-space: pre-line;
     }
 
-    /* ── Confetti ── */
-    .confetti-container {
-      position: fixed;
-      inset: 0;
+    /* ── Polaroid Spotlight (Step 7) ── */
+    .polaroid-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding-top: 1.25rem;
+    }
+
+    .polaroid-card {
+      position: relative;
+      background: #ffffff;
+      padding: 14px 14px 20px 14px;
+      border-radius: 6px;
+      width: 268px;
+      box-shadow:
+        0 14px 32px rgba(47, 38, 41, 0.14),
+        0 2px 6px rgba(47, 38, 41, 0.06);
+      transform: rotate(-2.5deg);
+      transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.38s ease;
+    }
+
+    .polaroid-card:hover {
+      transform: rotate(0deg) translateY(-10px) scale(1.03);
+      box-shadow:
+        0 22px 44px rgba(159, 43, 82, 0.18),
+        0 6px 14px rgba(47, 38, 41, 0.08);
+    }
+
+    /* Cute Washi Tape + Clip Pin */
+    .washi-tape {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 96px;
+      height: 26px;
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(183, 209, 185, 0.78),
+        rgba(183, 209, 185, 0.78) 8px,
+        rgba(220, 232, 220, 0.85) 8px,
+        rgba(220, 232, 220, 0.85) 16px
+      );
+      border-left: 2px dotted rgba(255, 255, 255, 0.75);
+      border-right: 2px dotted rgba(255, 255, 255, 0.75);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      z-index: 4;
+    }
+
+    .pin-clip {
+      position: absolute;
+      top: -22px;
+      right: 22px;
+      font-size: 1.5rem;
+      transform: rotate(14deg);
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.15));
+      z-index: 5;
       pointer-events: none;
-      z-index: 100;
+    }
+
+    .polaroid-photo-wrap {
+      width: 100%;
+      height: 270px;
+      overflow: hidden;
+      border-radius: 3px;
+      background: #fff5f7;
+    }
+
+    .polaroid-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+    }
+
+    /* ── Interactive Wiggling Gift Box (Step 8) ── */
+    .gift-stage {
+      position: relative;
+      width: 184px;
+      height: 186px;
+      margin: 1rem auto 0.25rem;
+      cursor: pointer;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), height 0.55s ease, margin 0.55s ease;
+    }
+
+    .gift-stage.opened {
+      height: 112px;
+      margin: 0.25rem auto 0;
+      transform: scale(0.68);
+      transform-origin: center top;
+      cursor: default;
+    }
+
+    .gift-wiggle {
+      animation: giftWiggle 1.15s ease-in-out infinite;
+    }
+
+    @keyframes giftWiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-4deg) scale(1.02); }
+      40% { transform: rotate(4deg) scale(1.03); }
+      60% { transform: rotate(-3deg) scale(1.02); }
+      80% { transform: rotate(2deg) scale(1); }
+    }
+
+    .gift-box-base {
+      position: absolute;
+      bottom: 8px;
+      left: 16px;
+      right: 16px;
+      height: 112px;
+      background: linear-gradient(135deg, #ffb5a7 0%, #ff7597 100%);
+      border-radius: 14px;
+      box-shadow: 0 14px 28px rgba(159, 43, 82, 0.25);
       overflow: hidden;
     }
-    .confetti-piece {
+
+    .gift-ribbon-v {
       position: absolute;
-      top: -20px;
-      width: 10px;
-      height: 10px;
-      border-radius: 2px;
-      animation: confettiFall linear forwards;
-    }
-    @keyframes confettiFall {
-      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      background: linear-gradient(90deg, #dce8dc, #9cc5a1, #dce8dc);
     }
 
-    /* ── Bounce animation for images ── */
-    .bounce-in {
-      animation: bounceIn 0.8s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    .gift-ribbon-h {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 22px;
+      background: linear-gradient(180deg, #dce8dc, #9cc5a1, #dce8dc);
     }
-    @keyframes bounceIn {
-      0% { transform: scale(0); opacity: 0; }
-      50% { transform: scale(1.15); }
-      70% { transform: scale(0.95); }
+
+    .gift-lid {
+      position: absolute;
+      bottom: 110px;
+      left: 8px;
+      right: 8px;
+      height: 36px;
+      background: linear-gradient(135deg, #ffc2d1 0%, #ff8fab 100%);
+      border-radius: 12px;
+      box-shadow: 0 6px 14px rgba(159, 43, 82, 0.18);
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
+      z-index: 3;
+    }
+
+    .gift-lid .gift-ribbon-v {
+      border-radius: 6px;
+    }
+
+    .gift-bow {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2.3rem;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.12));
+    }
+
+    .gift-stage.opened .gift-lid {
+      transform: translateY(-68px) rotate(-18deg) scale(0.95);
+      opacity: 0.25;
+    }
+
+    .gift-pop-emoji {
+      position: absolute;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px) scale(0.5);
+      font-size: 3rem;
+      opacity: 0;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s, opacity 0.35s ease 0.12s;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .gift-stage.opened .gift-pop-emoji {
+      transform: translateX(-50%) translateY(-48px) scale(1.15);
+      opacity: 1;
+    }
+
+    /* ── Step 8: 2-Photo Fan-Out Explosion Reveal + Bestie Coupon ── */
+    .gift-reveal {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      pointer-events: none;
+      transition: max-height 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s, opacity 0.5s ease 0.2s;
+    }
+
+    .gift-reveal.revealed {
+      max-height: 1200px;
+      opacity: 1;
+      overflow: visible;
+      pointer-events: auto;
+    }
+
+    .fan-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 1.75rem 0.5rem 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .fan-polaroid {
+      position: relative;
+      background: #ffffff;
+      padding: 10px 10px 16px 10px;
+      border-radius: 6px;
+      width: 214px;
+      box-shadow:
+        0 14px 30px rgba(47, 38, 41, 0.15),
+        0 2px 6px rgba(47, 38, 41, 0.06);
+      opacity: 0;
+      transition:
+        transform 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) 0.22s,
+        opacity 0.45s ease 0.2s,
+        box-shadow 0.35s ease;
+    }
+
+    .fan-polaroid-left {
+      transform: translate(65px, -55px) scale(0.35) rotate(0deg);
+    }
+
+    .fan-polaroid-right {
+      transform: translate(-65px, -55px) scale(0.35) rotate(0deg);
+    }
+
+    .gift-reveal.revealed .fan-polaroid-left {
+      opacity: 1;
+      transform: translate(0, 0) scale(1) rotate(-5deg);
+    }
+
+    .gift-reveal.revealed .fan-polaroid-right {
+      opacity: 1;
+      transform: translate(0, 0) scale(1) rotate(5deg);
+    }
+
+    .gift-reveal.revealed .fan-polaroid:hover {
+      transform: translate(0, -10px) scale(1.05) rotate(0deg);
+      z-index: 8;
+      transition-delay: 0s;
+      box-shadow:
+        0 22px 42px rgba(159, 43, 82, 0.20),
+        0 6px 14px rgba(47, 38, 41, 0.10);
+    }
+
+    .fan-polaroid .polaroid-photo-wrap {
+      height: 224px;
+    }
+
+    .washi-tape-peach {
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 181, 167, 0.80),
+        rgba(255, 181, 167, 0.80) 8px,
+        rgba(255, 214, 186, 0.88) 8px,
+        rgba(255, 214, 186, 0.88) 16px
+      );
+    }
+
+    /* Ticket-style Bestie Birthday Coupon Card */
+    .coupon-card {
+      position: relative;
+      margin: 1.5rem auto 0;
+      max-width: 440px;
+      background: linear-gradient(135deg, #fffdf8 0%, #fff0e6 55%, #eef4ee 100%);
+      border: 2px dashed #e85d82;
+      border-radius: 18px;
+      padding: 1.15rem 1.4rem;
+      box-shadow: 0 10px 24px rgba(159, 43, 82, 0.10);
+      opacity: 0;
+      transform: translateY(18px) scale(0.95);
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.45s, opacity 0.45s ease 0.42s;
+    }
+
+    .gift-reveal.revealed .coupon-card {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .coupon-card::before,
+    .coupon-card::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid #e85d82;
+      transform: translateY(-50%);
+    }
+
+    .coupon-card::before {
+      left: -11px;
+    }
+
+    .coupon-card::after {
+      right: -11px;
+    }
+
+    /* ── Micro-animations ── */
+    .pop-in {
+      animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.75); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
 
-    /* ── Pulse glow for buttons ── */
-    .pulse-glow {
-      animation: pulseGlow 2s ease-in-out infinite;
-    }
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 4px 15px rgba(255, 92, 138, 0.35); }
-      50% { box-shadow: 0 4px 30px rgba(255, 92, 138, 0.6), 0 0 60px rgba(255, 92, 138, 0.2); }
+    .shake-card {
+      animation: shakeCard 0.48s ease-in-out;
     }
 
-    /* ── Shake animation for angry screen ── */
-    .shake {
-      animation: shake 0.5s ease-in-out;
-    }
-    @keyframes shake {
+    @keyframes shakeCard {
       0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-10px); }
-      40% { transform: translateX(10px); }
-      60% { transform: translateX(-10px); }
-      80% { transform: translateX(10px); }
+      20% { transform: translateX(-9px) rotate(-1deg); }
+      40% { transform: translateX(9px) rotate(1deg); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
     }
 
-    /* ── Doodle decorations ── */
-    .doodle-stars {
-      position: absolute;
-      font-size: 1rem;
-      opacity: 0.5;
-      animation: twinkle 3s ease-in-out infinite;
-    }
-    @keyframes twinkle {
-      0%, 100% { opacity: 0.3; transform: scale(0.8); }
-      50% { opacity: 0.8; transform: scale(1.2); }
-    }
-
-    /* ── Scrapbook tape decoration ── */
-    .tape {
-      position: absolute;
-      width: 80px;
-      height: 25px;
-      background: rgba(255, 213, 128, 0.6);
-      transform: rotate(-5deg);
-      z-index: 5;
-    }
-    .tape-right {
-      transform: rotate(5deg);
-    }
-
-    /* ── Scroll for letter ── */
-    .letter-text {
-      font-family: 'Patrick Hand', cursive;
-      color: #8b5e6b;
-      line-height: 1.8;
-      font-size: 1.05rem;
-    }
-
-    /* ── Responsive adjustments ── */
     @media (max-width: 480px) {
-      .card { padding: 1.5rem; }
-      .img-container { width: 160px; height: 160px; }
-      .btn-cute, .btn-outline { padding: 12px 30px; font-size: 1.1rem; }
-      .polaroid { max-width: 120px; padding: 6px 6px 30px 6px; }
-      .polaroid-img { width: 100px; height: 100px; font-size: 2rem; }
-      .envelope-container { width: 230px; height: 170px; }
-      .gift-box-container { width: 140px; height: 160px; }
-      .gift-box-bottom { height: 95px; }
-      .gift-box-lid { bottom: 85px; height: 30px; }
+      .glass-card {
+        padding: 1.75rem 1.25rem;
+        border-radius: 24px;
+      }
+      .graphic-frame {
+        width: 164px;
+        height: 164px;
+      }
+      .letter-body {
+        font-size: 1.22rem;
+      }
+      .polaroid-card {
+        width: 240px;
+      }
+      .polaroid-photo-wrap {
+        height: 245px;
+      }
+      .fan-stage {
+        gap: 1.1rem;
+      }
+      .fan-polaroid {
+        width: 188px;
+      }
+      .fan-polaroid .polaroid-photo-wrap {
+        height: 198px;
+      }
+      .fan-polaroid-left {
+        transform: translateY(-30px) scale(0.4) rotate(0deg);
+      }
+      .fan-polaroid-right {
+        transform: translateY(-30px) scale(0.4) rotate(0deg);
+      }
+      .gift-reveal.revealed .fan-polaroid-left {
+        transform: rotate(-3deg);
+      }
+      .gift-reveal.revealed .fan-polaroid-right {
+        transform: rotate(3deg);
+      }
     }
   </style>
 </head>
+<body class="grid-paper-bg">
 
-<body class="grid-bg min-h-screen relative">
+  <!-- Floating sparkles & confetti particles -->
+  <div class="floating-particles" id="floatingParticles" aria-hidden="true"></div>
 
-  <!-- ═══════════════════════════════════════════════════════════════
-       FLOATING HEARTS BACKGROUND — Decorative animated hearts
-  ═══════════════════════════════════════════════════════════════ -->
-  <div class="floating-hearts" id="floatingHearts"></div>
-
+  <!-- Tiny Top Progress Bar -->
+  <header class="progress-header">
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="flex justify-center mt-2">
+      <span
+        id="stepBadge"
+        class="px-3 py-0.5 rounded-full text-xs font-display font-medium bg-white/80 text-ink-rose border border-blush-200 shadow-sm backdrop-blur-sm"
+      >
+        Step 1 of 9
+      </span>
+    </div>
+  </header>
 
   <!-- ═══════════════════════════════════════════════════════════════
        STEP 1 — Password / Verification Screen
   ═══════════════════════════════════════════════════════════════ -->
-  <div id="step1" class="step active">
-    <div class="card">
-      <!-- Doodle decorations -->
-      <div class="doodle-stars" style="top: 10px; left: 15px;">⭐</div>
-      <div class="doodle-stars" style="top: 60px; right: 20px; animation-delay: 1s;">🌸</div>
-
-      <div class="text-4xl mb-4">🔒</div>
-      <h1 class="font-hand text-3xl text-pink-600 mb-2">Hmm... who's this?</h1>
-      <p class="font-body text-pink-400 mb-6 text-sm">Enter the password to view 💌</p>
-
-      <!-- ── Password Field ── -->
-      <!-- 🔧 CUSTOMIZE: Change the password in the JavaScript section below (search for PASSWORD_HERE) -->
-      <input
-        type="password"
-        id="passwordInput"
-        class="password-input mb-4"
-        placeholder="Type the secret password..."
-        autocomplete="off"
-      />
-      <div id="passwordError" class="text-red-400 text-sm mb-3 font-body hidden">
-        Wrong password! Try again 😤
-      </div>
-
-      <!-- ── Fake reCAPTCHA ── -->
-      <div class="recaptcha-box mb-6" id="recaptchaBox" onclick="toggleRecaptcha()">
-        <div class="recaptcha-check" id="recaptchaCheck"></div>
-        <span class="font-body text-gray-600 text-sm">I'm not a robot</span>
-        <span class="text-xs text-gray-400">🤖</span>
-      </div>
-
-      <br />
-      <button class="btn-cute pulse-glow" onclick="checkPassword()">
-        Continue →
-      </button>
-    </div>
-  </div>
-
-
-  <!-- ═══════════════════════════════════════════════════════════════
-       STEP 2 — Teaser Screen
-  ═══════════════════════════════════════════════════════════════ -->
-  <div id="step2" class="step">
-    <div class="card">
-      <div class="doodle-stars" style="top: 8px; right: 12px;">💫</div>
-      <div class="doodle-stars" style="bottom: 15px; left: 18px; animation-delay: 0.8s;">🌷</div>
-
-      <!-- 🔧 CUSTOMIZE: Replace this image with your own -->
-      <div class="img-container bounce-in">
-        <img src="images/puppy_rose.png" alt="Cute puppy holding a rose" id="teaserImg" />
-      </div>
-
-      <h2 class="font-hand text-2xl md:text-3xl text-pink-600 mb-2">
-        HEY!! I made something for you.
-      </h2>
-      <p class="font-body text-pink-400 mb-6">Do you want to see? 👀</p>
-
-      <div class="flex gap-4 justify-center flex-wrap">
-        <button class="btn-cute" onclick="goToStep('step4')">Yes! 💖</button>
-        <button class="btn-outline" onclick="goToStep('step3')">No 😒</button>
-      </div>
-    </div>
-  </div>
-
-
-  <!-- ═══════════════════════════════════════════════════════════════
-       STEP 3 — Secret Angry Screen (clicked No)
-  ═══════════════════════════════════════════════════════════════ -->
-  <div id="step3" class="step">
-    <div class="card shake" style="border-color: rgba(255, 92, 92, 0.3);">
-      <div class="doodle-stars" style="top: 10px; left: 12px;">💢</div>
-      <div class="doodle-stars" style="top: 12px; right: 15px; animation-delay: 0.5s;">💢</div>
-
-      <!-- 🔧 CUSTOMIZE: Replace this image with your own -->
-      <div class="img-container bounce-in" style="border-color: #ff8080;">
-        <img src="images/puppy_angry.png" alt="Angry cute puppy" id="angryImg" />
-      </div>
-
-      <h2 class="font-hand text-3xl md:text-4xl text-red-400 mb-2">
-        HOW DARE YOU 😡
-      </h2>
-      <p class="font-body text-red-300 mb-6">Go back right now!!</p>
-
-      <button class="btn-cute" style="background: linear-gradient(135deg, #ff8080, #ff4444);" onclick="goToStep('step2')">
-        Go back 😅
-      </button>
-    </div>
-  </div>
-
-
-  <!-- ═══════════════════════════════════════════════════════════════
-       STEP 4 — Praise Screen (clicked Yes)
-  ═══════════════════════════════════════════════════════════════ -->
-  <div id="step4" class="step">
-    <div class="card">
-      <div class="doodle-stars" style="top: 8px; left: 15px;">🌻</div>
-      <div class="doodle-stars" style="bottom: 12px; right: 18px; animation-delay: 1.2s;">🌼</div>
-
-      <!-- 🔧 CUSTOMIZE: Replace this image with your own -->
-      <div class="img-container bounce-in">
-        <img src="images/puppy_happy.png" alt="Happy puppy" id="happyImg" />
-      </div>
-
-      <h2 class="font-hand text-3xl md:text-4xl text-pink-500 mb-2">
-        That's a good gurlll 🌻
-      </h2>
-      <p class="font-body text-pink-400 mb-6">I knew you'd say yes! 💛</p>
-
-      <button class="btn-cute pulse-glow" onclick="goToStep('step5'); launchConfetti();">
-        Click →
-      </button>
-    </div>
-  </div>
-
-
-  <!-- ═══════════════════════════════════════════════════════════════
-       STEP 5 — Birthday Celebration Screen
-  ═══════════════════════════════════════════════════════════════ -->
-  <div id="step5" class="step">
-    <div class="card" style="max-width: 500px;">
-      <div class="doodle-stars" style="top: 5px; left: 10px;">🎉</div>
-      <div class="doodle-stars" style="top: 5px; right: 10px; animation-delay: 0.7s;">🎊</div>
-      <div class="doodle-stars" style="bottom: 10px; left: 50%; animation-delay: 1.4s;">🥳</div>
-
-      <!-- 🔧 CUSTOMIZE: Replace this image with your own -->
-      <div class="img-container bounce-in" style="width: 240px; height: 240px;">
-        <img src="images/dog_birthday.png" alt="Birthday dog with cake" id="birthdayImg" />
-      </div>
-
-      <h2 class="font-script text-5xl md:text-6xl text-pink-500 mb-3">
-        Happy Birthday
-      </h2>
-      <h3 class="font-hand text-3xl text-pink-600 mb-4">BBG 💖</h3>
-
-      <!-- 🔧 CUSTOMIZE: Change these messages -->
-      <p class="font-body text-pink-400 mb-2 text-lg">
-        YOU ARE MY FAVORITE NOTIFICATION 💖
-      </p>
-      <p class="font-body text-rose-dark mb-6 text-base">
-        STAY CUTE, STAY HAPPY, STAY MINE 💕
-      </p>
-
-      <button class="btn-cute pulse-glow" onclick="goToStep('step6')">
-        Next →
-      </button>
-    </div>
-  </div>
-
-
-  <!-- ═══════════════════════════════════════════════════════════════
-       STEP 6 — Envelope / Letter Screen
-  ═══════════════════════════════════════════════════════════════ -->
-  <div id="step6" class="step">
-    <div class="card" style="max-width: 520px;">
-      <div class="doodle-stars" style="top: 8px; right: 15px;">💌</div>
-
-      <h2 class="font-hand text-2xl text-pink-500 mb-6">I wrote something for you...</h2>
-
-      <!-- ── Envelope ── -->
-      <div class="envelope-container" id="envelope" onclick="openEnvelope()">
-        <div class="envelope-body">
-          <div class="envelope-flap"></div>
-          <div class="envelope-heart">💕</div>
-          <div class="envelope-ribbon">🎀</div>
+  <main>
+    <section id="step1" class="step active" aria-label="Password verification">
+      <div class="glass-card">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blush-100 text-3xl mb-4 shadow-sm border border-blush-200">
+          🔐
         </div>
-      </div>
-      <p class="font-hand text-pink-400 mt-4 text-lg" id="tapText">
-        Tap here to open 💌
-      </p>
+        <h1 class="font-display text-2xl sm:text-3xl font-semibold text-ink-rose mb-2 leading-snug">
+          Enter the secret code to unlock, ZARAAA
+        </h1>
+        <p class="font-body text-sm text-ink-muted mb-5">
+          Hint: your name or your iconic nickname 👀✨
+        </p>
 
-      <!-- ── Letter Content (hidden initially) ── -->
-      <div class="letter-content" id="letterContent">
-        <div class="tape" style="top: -12px; left: 20px;"></div>
-        <div class="tape tape-right" style="top: -12px; right: 20px;"></div>
-
-        <!-- 🔧 CUSTOMIZE: Write your own heartfelt letter here -->
-        <div class="letter-text text-left">
-          <p class="mb-3">Dear Birthday My baby ,</p>
-          <p class="mb-3">
-            On this special day, I just want you to know how incredibly grateful I am to have you in my life.
-            Every moment with you feels like a beautiful dream I never want to wake up from. 🌸
-          </p>
-          <p class="mb-3">
-            Your smile lights up even the darkest days, and your laugh is my favorite sound in the entire world.
-            You make everything better just by being you. 💗
-          </p>
-          <p class="mb-3">
-            I hope this year brings you all the happiness, love, and adventure you deserve (and a LOT of cake 🎂).
-          </p>
-          <p class="mb-4 text-right">
-            With all my love,<br/>
-            <span class="font-script text-2xl text-pink-500">Forever Yours 💖</span>
-          </p>
+        <!-- Password Input + Show/Hide Toggle -->
+        <div class="relative mb-3">
+          <input
+            id="passwordInput"
+            type="password"
+            autocomplete="off"
+            placeholder="Type secret code here..."
+            class="w-full px-4 py-3.5 pr-12 rounded-2xl border-2 border-blush-200 bg-white/90 text-center font-body font-semibold text-ink-charcoal placeholder:text-blush-300 focus:outline-none focus:border-blush-400 focus:ring-4 focus:ring-blush-100 transition"
+          />
+          <button
+            type="button"
+            id="togglePassBtn"
+            onclick="togglePasswordVisibility()"
+            aria-label="Toggle password visibility"
+            class="absolute right-3 top-1/2 -translate-y-1/2 text-lg text-ink-muted hover:text-ink-rose transition px-1"
+          >
+            👁️
+          </button>
         </div>
 
-        <!-- 🔧 CUSTOMIZE: Add your own photos here -->
-        <div class="flex gap-3 justify-center mt-4 flex-wrap">
-          <div class="w-16 h-16 rounded-lg bg-pink-100 flex items-center justify-center text-2xl border-2 border-dashed border-pink-200">
-            📷
-          </div>
-          <div class="w-16 h-16 rounded-lg bg-pink-100 flex items-center justify-center text-2xl border-2 border-dashed border-pink-200">
-            🥰
-          </div>
-          <div class="w-16 h-16 rounded-lg bg-pink-100 flex items-center justify-center text-2xl border-2 border-dashed border-pink-200">
-            💑
+        <p id="passwordError" class="hidden text-sm font-semibold text-rose-600 mb-3"></p>
+
+        <!-- Playful Fake Checkbox -->
+        <div
+          id="robotCheckCard"
+          class="check-card mb-6"
+          role="checkbox"
+          aria-checked="false"
+          tabindex="0"
+          onclick="toggleRobotCheck()"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleRobotCheck();}"
+        >
+          <div class="check-box" aria-hidden="true"></div>
+          <span class="font-body text-sm font-semibold text-ink-charcoal leading-snug">
+            I'm not a robot <span class="text-ink-muted font-medium">(I promise I won't get angry today)</span>
+          </span>
+        </div>
+
+        <button type="button" class="btn-pill w-full sm:w-auto" onclick="verifyAndContinue()">
+          Continue →
+        </button>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         STEP 2 — Teaser Screen
+    ═══════════════════════════════════════════════════════════════ -->
+    <section id="step2" class="step" aria-label="Teaser screen">
+      <div class="glass-card">
+        <div class="graphic-frame pop-in">
+          <img id="teaserImg" src="" alt="Cute smiling cat waving" />
+        </div>
+
+        <h2 class="font-display text-2xl sm:text-3xl font-semibold text-ink-rose mb-6 leading-snug">
+          HEY ARSHIYA aka ZARAAA!! I made a little something for you. Want to see it?
+        </h2>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button
+            type="button"
+            class="btn-pill"
+            onclick="burstConfetti('soft'); goToStep('step4')"
+          >
+            Yes, show me!
+          </button>
+          <button
+            type="button"
+            class="btn-pill-secondary"
+            onclick="goToStep('step3')"
+          >
+            No
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         STEP 3 — Playful Angry Screen (if No clicked)
+    ═══════════════════════════════════════════════════════════════ -->
+    <section id="step3" class="step" aria-label="Playful angry screen">
+      <div class="glass-card shake-card" style="border-color: rgba(244, 151, 142, 0.8);">
+        <div class="graphic-frame pop-in" style="border-color: #f4978e;">
+          <img id="angryImg" src="" alt="Cute pouting angry puppy" />
+        </div>
+
+        <h2 class="font-display text-2xl sm:text-3xl font-semibold text-ink-rose mb-6 leading-snug">
+          Excuse me? Phir se gussa? How dare you click No, madam! 😤😂
+        </h2>
+
+        <button type="button" class="btn-pill" onclick="goToStep('step2')">
+          Fine, take me back
+        </button>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         STEP 4 — Hype Screen (if Yes clicked)
+    ═══════════════════════════════════════════════════════════════ -->
+    <section id="step4" class="step" aria-label="Hype screen">
+      <div class="glass-card">
+        <div class="graphic-frame pop-in" style="border-color: #b7d1b9;">
+          <img id="hypeImg" src="" alt="Happy cheering puppy" />
+        </div>
+
+        <h2 class="font-display text-2xl sm:text-3xl font-semibold text-ink-rose mb-6 leading-snug">
+          That's my favourite gussa hone wali bestie!! 🌻✨
+        </h2>
+
+        <button type="button" class="btn-pill" onclick="goToStep('step5')">
+          Let's go →
+        </button>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         STEP 5 — Birthday Celebration Screen
+    ═══════════════════════════════════════════════════════════════ -->
+    <section id="step5" class="step" aria-label="Birthday celebration">
+      <div class="glass-card" style="max-width: 520px;">
+        <div class="graphic-frame pop-in" style="width: 210px; height: 210px;">
+          <img id="celebrationImg" src="" alt="Cute dog wearing a party hat with a birthday cake" />
+        </div>
+
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink-rose mb-3 leading-tight">
+          HAPPY BIRTHDAYYY, ARSHIYA aka ZARAAA! 🎉🎂
+        </h2>
+
+        <p class="font-body text-base sm:text-lg font-semibold text-ink-muted mb-6 leading-relaxed">
+          To my favourite gussa hone wali ladki and partner-in-crime. Stay chaotic, stay blessed, and never change! ✨
+        </p>
+
+        <button type="button" class="btn-pill" onclick="goToStep('step6')">
+          Next →
+        </button>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         STEP 6 — Animated Envelope / Letter Screen
+    ═══════════════════════════════════════════════════════════════ -->
+    <section id="step6" class="step" aria-label="Birthday letter">
+      <div class="glass-card" style="max-width: 560px;">
+        <span class="inline-block px-3 py-1 rounded-full bg-sage-100 text-sage-500 font-display text-xs font-medium mb-2 border border-sage-200">
+          Bestie Note ✉️
+        </span>
+
+        <h2 id="envelopeHint" class="font-display text-2xl sm:text-3xl font-semibold text-ink-rose mb-2">
+          Tap to open your birthday note
+        </h2>
+
+        <!-- Animated Sealed Envelope -->
+        <div class="envelope-stage">
+          <div
+            id="envelopeWrapper"
+            class="envelope-wrapper"
+            role="button"
+            tabindex="0"
+            aria-label="Tap to open birthday envelope"
+            onclick="openEnvelope()"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openEnvelope();}"
+          >
+            <div class="envelope-back"></div>
+            <div class="envelope-peek">
+              <span class="font-hand text-2xl text-ink-rose font-bold">For ZARAAA 🎂</span>
+              <span class="text-xs font-body text-ink-muted mt-1">open below ↓</span>
+            </div>
+            <div class="envelope-front"></div>
+            <div class="envelope-flap"></div>
+            <div class="wax-seal" aria-hidden="true">Z</div>
           </div>
         </div>
-      </div>
 
-      <button class="btn-cute mt-6" id="letterNextBtn" style="display: none;" onclick="goToStep('step7')">
-        Click here →
-      </button>
-    </div>
-  </div>
-
-
-  <!-- ═══════════════════════════════════════════════════════════════
-       STEP 7 — Photo Gallery / Memories (Polaroid style)
-  ═══════════════════════════════════════════════════════════════ -->
-  <div id="step7" class="step">
-    <div class="card" style="max-width: 560px;">
-      <div class="doodle-stars" style="top: 8px; left: 12px;">📸</div>
-      <div class="doodle-stars" style="top: 10px; right: 15px; animation-delay: 0.6s;">💫</div>
-
-      <h2 class="font-hand text-2xl md:text-3xl text-pink-500 mb-2">Our Memories 💕</h2>
-      <p class="font-body text-pink-400 mb-6 text-sm">moments i never want to forget</p>
-
-      <!-- ── Hanging Polaroid Photos ── -->
-      <!-- 🔧 CUSTOMIZE: Replace emoji with your own photos using <img> tags -->
-      <div class="polaroid-wrapper">
-        <div class="polaroid" style="--rotate: -5deg;">
-          <div class="polaroid-string"></div>
-          <div class="polaroid-pin"></div>
-          <div class="polaroid-img">🥰</div>
-          <p class="polaroid-label">Us being cute</p>
+        <!-- Lined-Paper Letter (populated from CONFIG.letterText) -->
+        <div id="letterPaper" class="letter-paper">
+          <div id="letterBody" class="letter-body"></div>
         </div>
-        <div class="polaroid" style="--rotate: 3deg;">
-          <div class="polaroid-string"></div>
-          <div class="polaroid-pin"></div>
-          <div class="polaroid-img">💕</div>
-          <p class="polaroid-label">Best day ever</p>
-        </div>
-        <div class="polaroid" style="--rotate: -3deg;">
-          <div class="polaroid-string"></div>
-          <div class="polaroid-pin"></div>
-          <div class="polaroid-img">✨</div>
-          <p class="polaroid-label">Always & forever</p>
+
+        <div id="letterBtnWrap" class="hidden mt-6">
+          <button type="button" class="btn-pill" onclick="goToStep('step7')">
+            See your Polaroid →
+          </button>
         </div>
       </div>
+    </section>
 
-      <h3 class="font-hand text-xl text-pink-600 mt-4 mb-1">I LOVE YOU</h3>
-      <p class="font-body text-pink-400 mb-6 text-sm">
-        You don't know how much you mean to me 💗
-      </p>
+    <!-- ═══════════════════════════════════════════════════════════════
+         STEP 7 — Polaroid Photo Spotlight
+    ═══════════════════════════════════════════════════════════════ -->
+    <section id="step7" class="step" aria-label="Polaroid photo spotlight">
+      <div class="glass-card" style="max-width: 560px;">
+        <span class="inline-block px-3 py-1 rounded-full bg-peach-100 text-ink-rose font-display text-xs font-medium mb-3 border border-peach-200">
+          Spotlight Snapshot 📸
+        </span>
 
-      <button class="btn-cute pulse-glow" onclick="goToStep('step8')">
-        Click here →
-      </button>
-    </div>
-  </div>
+        <div class="polaroid-stage">
+          <!-- Main Polaroid Frame -->
+          <div class="polaroid-card">
+            <div class="washi-tape" aria-hidden="true"></div>
+            <div class="pin-clip" aria-hidden="true">📎</div>
+            <div class="polaroid-photo-wrap">
+              <img id="polaroidImg" src="" alt="Arshiya smiling in her red dress" />
+            </div>
+            <p id="polaroidCaption" class="font-hand text-2xl font-bold text-ink-charcoal mt-3 leading-snug"></p>
+          </div>
 
+          <!--
+          =================================================================
+          OPTIONAL EMPTY POLAROID SLOTS (Uncomment if you add more photos!)
+          =================================================================
+          <div class="polaroid-card" style="transform: rotate(2.5deg);">
+            <div class="washi-tape" aria-hidden="true"></div>
+            <div class="pin-clip" aria-hidden="true">📎</div>
+            <div class="polaroid-photo-wrap">
+              <img src="images/photo_2.jpg" alt="Bestie memory 2" />
+            </div>
+            <p class="font-hand text-2xl font-bold text-ink-charcoal mt-3 leading-snug">
+              Another chaotic memory 😂✨
+            </p>
+          </div>
 
-  <!-- ═══════════════════════════════════════════════════════════════
-       STEP 8 — Surprise Box Screen
-  ═══════════════════════════════════════════════════════════════ -->
-  <div id="step8" class="step">
-    <div class="card">
-      <div class="doodle-stars" style="top: 8px; left: 12px;">🎁</div>
-      <div class="doodle-stars" style="top: 10px; right: 14px; animation-delay: 1s;">✨</div>
-
-      <h2 class="font-hand text-2xl md:text-3xl text-pink-500 mb-6">
-        Here's a surprise for you!!!
-      </h2>
-
-      <!-- ── Animated Gift Box ── -->
-      <div class="gift-box-container gift-wiggle" id="giftBox" onclick="openGift()">
-        <div class="gift-box-lid">
-          <div class="gift-box-ribbon-v"></div>
-          <div class="gift-box-bow">🎀</div>
+          <div class="polaroid-card" style="transform: rotate(-1.5deg);">
+            <div class="washi-tape" aria-hidden="true"></div>
+            <div class="pin-clip" aria-hidden="true">📎</div>
+            <div class="polaroid-photo-wrap">
+              <img src="images/photo_3.jpg" alt="Bestie memory 3" />
+            </div>
+            <p class="font-hand text-2xl font-bold text-ink-charcoal mt-3 leading-snug">
+              Partners in crime forever 🫶🏻
+            </p>
+          </div>
+          =================================================================
+          -->
         </div>
-        <div class="gift-box-bottom">
-          <div class="gift-box-ribbon-v"></div>
-          <div class="gift-box-ribbon-h"></div>
+
+        <div class="mt-7">
+          <button type="button" class="btn-pill" onclick="goToStep('step8')">
+            One last surprise →
+          </button>
         </div>
-        <div class="gift-surprise">🧸💖</div>
       </div>
+    </section>
 
-      <p class="font-hand text-pink-400 mt-5 text-lg" id="giftTapText">
-        Tap here 👆
-      </p>
+    <!-- ═══════════════════════════════════════════════════════════════
+         STEP 8 — Interactive Gift Box → 2-Photo Explosion Reveal
+    ═══════════════════════════════════════════════════════════════ -->
+    <section id="step8" class="step" aria-label="Interactive gift box reveal">
+      <div class="glass-card" style="max-width: 640px;">
+        <span class="inline-block px-3 py-1 rounded-full bg-blush-100 text-ink-rose font-display text-xs font-medium mb-2 border border-blush-200">
+          Surprise Box 🎁
+        </span>
 
-      <button class="btn-cute mt-4" id="giftNextBtn" style="display: none;" onclick="goToStep('step9')">
-        See what's inside →
-      </button>
-    </div>
-  </div>
+        <h2 id="giftHeading" class="font-display text-2xl sm:text-3xl font-semibold text-ink-rose mb-1">
+          Okay, one last thing for you, ZARAAA...
+        </h2>
+        <p id="giftPrompt" class="font-body text-base font-semibold text-ink-muted mb-2">
+          Tap the box!
+        </p>
 
+        <div
+          id="giftStage"
+          class="gift-stage gift-wiggle"
+          role="button"
+          tabindex="0"
+          aria-label="Tap to open birthday gift box"
+          onclick="openGiftBox()"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGiftBox();}"
+        >
+          <div class="gift-pop-emoji" aria-hidden="true">🎉✨</div>
+          <div class="gift-lid">
+            <div class="gift-ribbon-v"></div>
+            <div class="gift-bow">🎀</div>
+          </div>
+          <div class="gift-box-base">
+            <div class="gift-ribbon-v"></div>
+            <div class="gift-ribbon-h"></div>
+          </div>
+        </div>
 
-  <!-- ═══════════════════════════════════════════════════════════════
-       STEP 9 — Final Virtual Hug Screen
-  ═══════════════════════════════════════════════════════════════ -->
-  <div id="step9" class="step">
-    <div class="card" style="max-width: 480px;">
-      <div class="doodle-stars" style="top: 6px; left: 12px;">💕</div>
-      <div class="doodle-stars" style="top: 8px; right: 14px; animation-delay: 0.9s;">🌸</div>
-      <div class="doodle-stars" style="bottom: 10px; left: 50%; animation-delay: 1.5s;">💗</div>
+        <!-- 2-Photo Explosion Reveal + Bestie Coupon (revealed on tap) -->
+        <div id="giftReveal" class="gift-reveal" aria-live="polite">
+          <div class="fan-stage">
+            <div class="fan-polaroid fan-polaroid-left">
+              <div class="washi-tape" aria-hidden="true"></div>
+              <div class="pin-clip" aria-hidden="true">📎</div>
+              <div class="polaroid-photo-wrap">
+                <img id="giftPolaroidLeftImg" src="" alt="Arshiya smiling in purple outfit" />
+              </div>
+              <p id="giftPolaroidLeftCaption" class="font-hand text-xl font-bold text-ink-charcoal mt-2.5 leading-snug"></p>
+            </div>
 
-      <!-- 🔧 CUSTOMIZE: Replace this image with your own -->
-      <div class="img-container bounce-in" style="width: 240px; height: 240px; border-color: #ffd6e0;">
-        <img src="images/bears_hugging.png" alt="Two cute bears hugging" id="hugImg" />
+            <div class="fan-polaroid fan-polaroid-right">
+              <div class="washi-tape washi-tape-peach" aria-hidden="true"></div>
+              <div class="pin-clip" aria-hidden="true">📌</div>
+              <div class="polaroid-photo-wrap">
+                <img id="giftPolaroidRightImg" src="" alt="Arshiya in black striped saree" />
+              </div>
+              <p id="giftPolaroidRightCaption" class="font-hand text-xl font-bold text-ink-charcoal mt-2.5 leading-snug"></p>
+            </div>
+          </div>
+
+          <!-- Playful Bestie Birthday Coupon -->
+          <div class="coupon-card">
+            <div class="flex items-center justify-between gap-2 mb-1.5 text-[11px] font-display font-semibold tracking-wider uppercase text-ink-rose">
+              <span id="couponTitle">Bestie Birthday Coupon</span>
+              <span id="couponCode" class="px-2 py-0.5 rounded-full bg-white/80 border border-blush-200 text-sage-500"></span>
+            </div>
+            <p id="couponText" class="font-body text-sm sm:text-base font-bold text-ink-charcoal leading-snug"></p>
+            <p id="couponFinePrint" class="font-hand text-lg text-ink-muted mt-1 leading-tight"></p>
+          </div>
+
+          <div id="giftBtnWrap" class="hidden mt-6">
+            <button type="button" class="btn-pill" onclick="goToStep('step9')">
+              One final click →
+            </button>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <h2 class="font-hand text-3xl md:text-4xl text-pink-500 mb-3">
-        Here is a virtual hug for you 💕
-      </h2>
+    <!-- ═══════════════════════════════════════════════════════════════
+         STEP 9 — Final Bestie Hug / High-Five Screen
+    ═══════════════════════════════════════════════════════════════ -->
+    <section id="step9" class="step" aria-label="Virtual hug">
+      <div class="glass-card" style="max-width: 500px;">
+        <div class="graphic-frame pop-in" style="width: 210px; height: 210px;">
+          <img id="hugImg" src="" alt="Two best friend bears hugging" />
+        </div>
 
-      <!-- 🔧 CUSTOMIZE: Change this final message -->
-      <p class="font-body text-pink-400 mb-2">
-        I wish I could be there to hug you in person 🤗
-      </p>
-      <p class="font-body text-rose mb-4 text-sm">
-        But for now, this will have to do... 💌
-      </p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink-rose mb-3 leading-snug">
+          Sending you the biggest virtual hug, ZARAAA! 🤗
+        </h2>
 
-      <div class="font-script text-4xl text-pink-500 mb-6">
-        Happy Birthday, My Love 💖
+        <p class="font-body text-base font-semibold text-ink-muted mb-6 leading-relaxed">
+          Happy Birthday again, bestie! Here's to many more stupid arguments &amp; memories ahead.
+        </p>
+
+        <button type="button" class="btn-pill" onclick="replayFromStart()">
+          Replay from start
+        </button>
       </div>
+    </section>
+  </main>
 
-      <button class="btn-cute pulse-glow" onclick="goToStep('step1'); location.reload();">
-        Start Over 🔄
-      </button>
-    </div>
-  </div>
-
-
-  <!-- ═══════════════════════════════════════════════════════════════
-       CONFETTI CONTAINER
-  ═══════════════════════════════════════════════════════════════ -->
-  <div class="confetti-container" id="confettiContainer"></div>
-
-
-  <!-- ═══════════════════════════════════════════════════════════════
-       JAVASCRIPT — All interactivity and animations
-  ═══════════════════════════════════════════════════════════════ -->
   <script>
-    // ═══════════════════════════════════════════════════════════
-    // 🔧 CONFIGURATION — Easy to customize!
-    // ═══════════════════════════════════════════════════════════
+    // =========================================================================
+    // 🔧 CONFIG — Edit passwords, photo URLs, captions, and letter text here!
+    // =========================================================================
+    const CONFIG = {
+      // Accepted passwords (case-insensitive)
+      passwords: ['zaraaa', 'arshiya'],
 
-    // PASSWORD_HERE: Change this to whatever secret password you want
-    const SECRET_PASSWORD = 'iloveyou';
+      // Photo / GIF URLs (arshiya1-3.jpg sit right beside index.html)
+      // Note: Your extra blue-outfit collage is also saved as 'arshiya4.jpg' if you want to swap!
+      images: {
+        teaser: './images/cat_waving.svg',        // Step 2: Smiling waving cat
+        angry: './images/puppy_angry.png',        // Step 3: Annoyed/pouting puppy
+        hype: './images/puppy_happy.png',         // Step 4: Happy sunflower puppy
+        celebration: './images/dog_birthday.png', // Step 5: Dog in party hat with cake
+        polaroid1: './arshiya1.jpg',              // Step 7: Red dress photo
+        polaroid2: './arshiya2.jpg',              // Step 8 left: Gift box Polaroid 1
+        polaroid3: './arshiya3.jpg',              // Step 8 right: Gift box Polaroid 2
+        hug: './images/bears_hugging.png',        // Step 9: Bestie bears hugging
+      },
 
-    // ═══════════════════════════════════════════════════════════
-    // STATE
-    // ═══════════════════════════════════════════════════════════
-    let recaptchaChecked = false;
+      // Step 7 Polaroid caption under Arshiya's red dress photo
+      polaroidCaption: 'Itna attitude kis baat ka madam? 😂 Happy Birthday, ZARAAA! ✨',
+
+      // Step 8 Gift Box 2-Photo Explosion captions
+      giftCaptions: {
+        left: 'That smile tho! Pure drama queen energy ✨😂',
+        right: 'Serving looks & still fighting with me 💅🏻😤',
+      },
+
+      // Step 8 Bonus Bestie Birthday Coupon
+      coupon: {
+        title: 'Bestie Birthday Coupon',
+        code: 'NO. 001 • ZARAAA',
+        text: 'Valid for 1 Free Treat & 1 Unlimited Sorry Pass (no expiry, T&C apply 😂)',
+        finePrint: 'Fine print: Redeemable after admitting I am the nicer bestie 😌',
+      },
+
+      // Heartfelt & teasing birthday letter (line breaks and emojis preserved)
+      letterText: `Happiest Birthdayyy, Arshiya aka ZARAAA! 😂🎂❤️
+
+Meri favourite gussa hone wali ladki! 🤌🏻😂
+
+Tujhe chidhana, roast karna, faltu mein pareshan karna aur phir tere gusse ko handle karna… pata nahi kyun, but ismein alag hi mazza aata hai! 😂😭
+
+Aur tu bhi na, chhoti-chhoti baaton pe gussa ho jaati hai, phir mujhe hi sorry bol bol ke manana padta hai. Itna attitude kis baat ka madam? 😂
+
+But honestly, our random talks, endless reel sharing, stupid arguments and all this madness make our friendship special. ❤️
+
+I hope you always keep smiling, achieve everything you wish for and stay as crazy as you are.
+
+Bas ek request hai, birthday ke baad thoda kam gussa hua kar… although tujhe chidhane ka mazza bhi toh nahi aayega phir! 😂
+
+Enjoy your day, ZARAAA! Stay happy, stay blessed and never change. 🫶🏻🎀❤️`,
+    };
+
+    // =========================================================================
+    // STATE & STEP METADATA
+    // =========================================================================
+    const STEP_PROGRESS = {
+      step1: { index: 1, label: 'Step 1 of 9' },
+      step2: { index: 2, label: 'Step 2 of 9' },
+      step3: { index: 2.5, label: 'Bonus Detour 😤' },
+      step4: { index: 4, label: 'Step 4 of 9' },
+      step5: { index: 5, label: 'Step 5 of 9' },
+      step6: { index: 6, label: 'Step 6 of 9' },
+      step7: { index: 7, label: 'Step 7 of 9' },
+      step8: { index: 8, label: 'Step 8 of 9' },
+      step9: { index: 9, label: 'Step 9 of 9 🎉' },
+    };
+
+    let robotChecked = false;
     let envelopeOpened = false;
     let giftOpened = false;
 
-    // ═══════════════════════════════════════════════════════════
-    // FLOATING HEARTS — Create background hearts
-    // ═══════════════════════════════════════════════════════════
-    function createFloatingHearts() {
-      const container = document.getElementById('floatingHearts');
-      const heartSymbols = ['💕', '💗', '💖', '🩷', '♥', '❤️', '🌸', '✨'];
+    // =========================================================================
+    // INITIALIZATION — Hydrate DOM from CONFIG & start particles
+    // =========================================================================
+    function initApp() {
+      document.getElementById('teaserImg').src = CONFIG.images.teaser;
+      document.getElementById('angryImg').src = CONFIG.images.angry;
+      document.getElementById('hypeImg').src = CONFIG.images.hype;
+      document.getElementById('celebrationImg').src = CONFIG.images.celebration;
+      document.getElementById('polaroidImg').src = CONFIG.images.polaroid1;
+      document.getElementById('giftPolaroidLeftImg').src = CONFIG.images.polaroid2;
+      document.getElementById('giftPolaroidRightImg').src = CONFIG.images.polaroid3;
+      document.getElementById('hugImg').src = CONFIG.images.hug;
 
-      for (let i = 0; i < 20; i++) {
-        const heart = document.createElement('span');
-        heart.className = 'heart';
-        heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
-        heart.style.left = Math.random() * 100 + '%';
-        heart.style.animationDuration = (6 + Math.random() * 8) + 's';
-        heart.style.animationDelay = Math.random() * 10 + 's';
-        heart.style.fontSize = (0.8 + Math.random() * 0.8) + 'rem';
-        container.appendChild(heart);
+      document.getElementById('polaroidCaption').textContent = CONFIG.polaroidCaption;
+      document.getElementById('giftPolaroidLeftCaption').textContent = CONFIG.giftCaptions.left;
+      document.getElementById('giftPolaroidRightCaption').textContent = CONFIG.giftCaptions.right;
+      document.getElementById('couponTitle').textContent = CONFIG.coupon.title;
+      document.getElementById('couponCode').textContent = CONFIG.coupon.code;
+      document.getElementById('couponText').textContent = CONFIG.coupon.text;
+      document.getElementById('couponFinePrint').textContent = CONFIG.coupon.finePrint;
+      document.getElementById('letterBody').textContent = CONFIG.letterText;
+
+      createFloatingParticles();
+      updateProgress('step1');
+    }
+
+    function createFloatingParticles() {
+      const container = document.getElementById('floatingParticles');
+      const symbols = ['✨', '🎉', '🌸', '⭐', '🎀', '🫧', '💛'];
+
+      for (let i = 0; i < 22; i++) {
+        const el = document.createElement('span');
+        el.className = 'particle';
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = `${Math.random() * 96}%`;
+        el.style.fontSize = `${0.85 + Math.random() * 0.7}rem`;
+        el.style.animationDuration = `${8 + Math.random() * 8}s`;
+        el.style.animationDelay = `${Math.random() * 8}s`;
+        container.appendChild(el);
       }
     }
-    createFloatingHearts();
 
-    // ═══════════════════════════════════════════════════════════
-    // STEP NAVIGATION — Smooth transitions between steps
-    // ═══════════════════════════════════════════════════════════
-    function goToStep(stepId) {
-      // Hide all steps
-      document.querySelectorAll('.step').forEach(step => {
-        step.classList.remove('active');
+    // =========================================================================
+    // CONFETTI HELPER (uses canvas-confetti safely)
+    // =========================================================================
+    function burstConfetti(mode = 'celebrate') {
+      if (typeof confetti !== 'function') return;
+
+      const palette = ['#ff8fab', '#ffb5a7', '#ffd6ba', '#9cc5a1', '#e85d82', '#ffe066'];
+
+      if (mode === 'soft') {
+        confetti({
+          particleCount: 45,
+          spread: 65,
+          origin: { y: 0.65 },
+          colors: palette,
+        });
+        return;
+      }
+
+      confetti({
+        particleCount: 95,
+        spread: 85,
+        origin: { y: 0.6 },
+        colors: palette,
       });
 
-      // Show target step with slight delay for smooth transition
+      setTimeout(() => {
+        confetti({
+          particleCount: 55,
+          angle: 60,
+          spread: 60,
+          origin: { x: 0.08, y: 0.68 },
+          colors: palette,
+        });
+        confetti({
+          particleCount: 55,
+          angle: 120,
+          spread: 60,
+          origin: { x: 0.92, y: 0.68 },
+          colors: palette,
+        });
+      }, 220);
+    }
+
+    // =========================================================================
+    // NAVIGATION & PROGRESS
+    // =========================================================================
+    function updateProgress(stepId) {
+      const meta = STEP_PROGRESS[stepId] || STEP_PROGRESS.step1;
+      const pct = Math.min(100, Math.round((meta.index / 9) * 100));
+      document.getElementById('progressFill').style.width = `${pct}%`;
+      document.getElementById('stepBadge').textContent = meta.label;
+    }
+
+    function goToStep(stepId) {
+      document.querySelectorAll('.step').forEach((el) => {
+        el.classList.remove('active');
+      });
+
+      updateProgress(stepId);
+
       setTimeout(() => {
         const target = document.getElementById(stepId);
-        if (target) {
-          target.classList.add('active');
+        if (!target) return;
 
-          // Re-trigger bounce-in animations
-          target.querySelectorAll('.bounce-in').forEach(el => {
-            el.style.animation = 'none';
-            el.offsetHeight; // Trigger reflow
-            el.style.animation = '';
-          });
+        target.scrollTop = 0;
+        target.classList.add('active');
+
+        // Re-trigger entrance animations on each visit
+        target.querySelectorAll('.pop-in, .shake-card').forEach((node) => {
+          node.style.animation = 'none';
+          node.offsetHeight; // force reflow
+          node.style.animation = '';
+        });
+
+        // Automatic confetti burst when Step 5 opens
+        if (stepId === 'step5') {
+          burstConfetti('celebrate');
         }
-      }, 100);
+      }, 120);
     }
 
-    // ═══════════════════════════════════════════════════════════
-    // STEP 1 — Password & reCAPTCHA
-    // ═══════════════════════════════════════════════════════════
-    function toggleRecaptcha() {
-      recaptchaChecked = !recaptchaChecked;
-      const box = document.getElementById('recaptchaBox');
-      box.classList.toggle('checked', recaptchaChecked);
+    // =========================================================================
+    // STEP 1 — Password & Checkbox Logic
+    // =========================================================================
+    function togglePasswordVisibility() {
+      const input = document.getElementById('passwordInput');
+      const btn = document.getElementById('togglePassBtn');
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      btn.textContent = isHidden ? '🙈' : '👁️';
     }
 
-    function checkPassword() {
+    function toggleRobotCheck() {
+      robotChecked = !robotChecked;
+      const card = document.getElementById('robotCheckCard');
+      card.classList.toggle('checked', robotChecked);
+      card.setAttribute('aria-checked', String(robotChecked));
+    }
+
+    function verifyAndContinue() {
       const input = document.getElementById('passwordInput');
       const error = document.getElementById('passwordError');
-      const password = input.value.trim().toLowerCase();
+      const entered = input.value.trim().toLowerCase();
+      const validPasswords = CONFIG.passwords.map((p) => p.trim().toLowerCase());
 
-      if (!recaptchaChecked) {
-        error.textContent = 'Please check "I\'m not a robot" first! 🤖';
+      if (!validPasswords.includes(entered)) {
+        error.textContent = 'Nope! Wrong secret code, madam 😤 Try zaraaa or arshiya!';
+        error.classList.remove('hidden');
+        input.classList.add('shake-card');
+        setTimeout(() => input.classList.remove('shake-card'), 500);
+        return;
+      }
+
+      if (!robotChecked) {
+        error.textContent = 'Hey! Check the "I won\'t get angry today" box first 👀';
         error.classList.remove('hidden');
         return;
       }
 
-      if (password === SECRET_PASSWORD.toLowerCase()) {
-        error.classList.add('hidden');
-        goToStep('step2');
-      } else {
-        error.textContent = 'Wrong password! Try again 😤';
-        error.classList.remove('hidden');
-        input.classList.add('shake');
-        setTimeout(() => input.classList.remove('shake'), 500);
-      }
+      error.classList.add('hidden');
+      burstConfetti('soft');
+      goToStep('step2');
     }
 
-    // Allow Enter key to submit password
-    document.getElementById('passwordInput').addEventListener('keypress', (e) => {
-      if (e.key === 'Enter') checkPassword();
+    document.getElementById('passwordInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') verifyAndContinue();
     });
 
-    // ═══════════════════════════════════════════════════════════
-    // STEP 6 — Envelope open animation
-    // ═══════════════════════════════════════════════════════════
+    // =========================================================================
+    // STEP 6 — Envelope & Lined-Paper Letter
+    // =========================================================================
     function openEnvelope() {
       if (envelopeOpened) return;
       envelopeOpened = true;
 
-      const envelope = document.getElementById('envelope');
-      const letter = document.getElementById('letterContent');
-      const tapText = document.getElementById('tapText');
-      const nextBtn = document.getElementById('letterNextBtn');
+      document.getElementById('envelopeWrapper').classList.add('open');
+      document.getElementById('envelopeHint').textContent = 'A little birthday roast & note for you 💌';
 
-      envelope.classList.add('open');
-      tapText.textContent = '💌 opened!';
+      burstConfetti('soft');
 
-      // Reveal letter after envelope animation
       setTimeout(() => {
-        letter.classList.add('visible');
-      }, 600);
+        document.getElementById('letterPaper').classList.add('open');
+      }, 420);
 
-      // Show next button after letter is visible
       setTimeout(() => {
-        nextBtn.style.display = 'inline-block';
-      }, 1400);
+        document.getElementById('letterBtnWrap').classList.remove('hidden');
+      }, 950);
     }
 
-    // ═══════════════════════════════════════════════════════════
-    // STEP 8 — Gift box open animation
-    // ═══════════════════════════════════════════════════════════
-    function openGift() {
+    // =========================================================================
+    // STEP 8 — Gift Box 2-Photo Explosion Reveal
+    // =========================================================================
+    function openGiftBox() {
       if (giftOpened) return;
       giftOpened = true;
 
-      const giftBox = document.getElementById('giftBox');
-      const tapText = document.getElementById('giftTapText');
-      const nextBtn = document.getElementById('giftNextBtn');
+      const stage = document.getElementById('giftStage');
+      stage.classList.remove('gift-wiggle');
+      stage.classList.add('opened');
 
-      giftBox.classList.remove('gift-wiggle');
-      giftBox.classList.add('opened');
-      tapText.textContent = '🎉 Surprise!!';
+      document.getElementById('giftHeading').textContent = 'Surpriseee, ZARAAA!! 🎉📸';
+      document.getElementById('giftPrompt').textContent = 'Bonus photos + an official coupon unlocked 😂';
 
-      // Launch confetti when gift opens
-      launchConfetti();
+      burstConfetti('celebrate');
 
-      // Show next button
+      // Fan out the 2 Polaroids + Bestie Coupon card right after lid pop
       setTimeout(() => {
-        nextBtn.style.display = 'inline-block';
-      }, 800);
+        document.getElementById('giftReveal').classList.add('revealed');
+      }, 220);
+
+      setTimeout(() => {
+        document.getElementById('giftBtnWrap').classList.remove('hidden');
+      }, 950);
     }
 
-    // ═══════════════════════════════════════════════════════════
-    // CONFETTI — Launch celebration confetti
-    // ═══════════════════════════════════════════════════════════
-    function launchConfetti() {
-      const container = document.getElementById('confettiContainer');
-      const colors = ['#ff8fab', '#ffc2d1', '#ffd700', '#ff5c8a', '#a0d2eb', '#e0bbe4', '#ffd6e0', '#ff69b4'];
+    // =========================================================================
+    // STEP 9 — Clean Replay Reset
+    // =========================================================================
+    function replayFromStart() {
+      robotChecked = false;
+      envelopeOpened = false;
+      giftOpened = false;
 
-      for (let i = 0; i < 80; i++) {
-        const piece = document.createElement('div');
-        piece.className = 'confetti-piece';
-        piece.style.left = Math.random() * 100 + '%';
-        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-        piece.style.width = (6 + Math.random() * 8) + 'px';
-        piece.style.height = (6 + Math.random() * 8) + 'px';
-        piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
-        piece.style.animationDuration = (2 + Math.random() * 3) + 's';
-        piece.style.animationDelay = Math.random() * 0.5 + 's';
-        container.appendChild(piece);
-      }
+      const input = document.getElementById('passwordInput');
+      input.value = '';
+      input.type = 'password';
+      document.getElementById('togglePassBtn').textContent = '👁️';
+      document.getElementById('passwordError').classList.add('hidden');
 
-      // Clean up confetti after animation
-      setTimeout(() => {
-        container.innerHTML = '';
-      }, 6000);
+      const checkCard = document.getElementById('robotCheckCard');
+      checkCard.classList.remove('checked');
+      checkCard.setAttribute('aria-checked', 'false');
+
+      document.getElementById('envelopeWrapper').classList.remove('open');
+      document.getElementById('envelopeHint').textContent = 'Tap to open your birthday note';
+      document.getElementById('letterPaper').classList.remove('open');
+      document.getElementById('letterBtnWrap').classList.add('hidden');
+
+      const giftStage = document.getElementById('giftStage');
+      giftStage.classList.remove('opened');
+      giftStage.classList.add('gift-wiggle');
+      document.getElementById('giftHeading').textContent = 'Okay, one last thing for you, ZARAAA...';
+      document.getElementById('giftPrompt').textContent = 'Tap the box!';
+      document.getElementById('giftReveal').classList.remove('revealed');
+      document.getElementById('giftBtnWrap').classList.add('hidden');
+
+      goToStep('step1');
     }
+
+    // Boot!
+    initApp();
   </script>
-
 </body>
 </html>
